@@ -403,7 +403,6 @@
       letter-spacing: 0.06em;
       color: var(--black);
       padding: 8px 32px;
-      white-space: nowrap;
     }
 
     .quick-facts-item:not(:last-child)::after {
@@ -697,7 +696,8 @@
 
       .hero { grid-template-columns: 1fr; }
       .hero-text-panel { padding: 48px 28px; }
-      .hero-image-panel { min-height: 70vw; }
+      .hero-image-panel { min-height: 70vw; padding: 0; }
+      .hero-image-panel img { width: 100%; max-height: none; }
       .photo-placeholder { min-height: 70vw; }
 
       .editorial-intro { grid-template-columns: 1fr; padding: 64px 28px; }
