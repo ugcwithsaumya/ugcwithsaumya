@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saumya Madhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #faf9f7;
+      --cream: #f4f1ec;
+      --gray-light: #e8e4de;
+      --gray-mid: #9e9993;
+      --accent: #b8a898;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 48px;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+      mix-blend-mode: normal;
+    }
+
+    .masthead-left {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .masthead-center {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .masthead-right {
+      display: flex;
+      gap: 28px;
+    }
+
+    .masthead-right a {
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      transition: color 0.2s;
+    }
+
+    .masthead-right a:hover {
+      color: var(--gray-mid);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 72px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-text-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 56px 80px 64px;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(72px, 9.5vw, 148px);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      color: var(--black);
+    }
+
+    .hero-name .italic-line {
+      font-style: italic;
+      font-weight: 400;
+      display: block;
+    }
+
+    /* Typewriter */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      background: var(--black);
+      margin-left: 4px;
+      animation: blink 0.75s step-end infinite;
+      vertical-align: baseline;
+      height: 0.85em;
+      position: relative;
+      top: 0.05em;
+    }
+
+    .cursor.hidden { display: none; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 1px;
+      background: var(--black);
+      margin: 36px 0;
+    }
+
+    .hero-descriptor {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--black);
+      max-width: 340px;
+    }
+
+    .hero-tags {
+      margin-top: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      font-size: 8px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      border: 1px solid var(--black);
+      padding: 8px 16px;
+      color: var(--black);
+      cursor: default;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .tag:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .hero-image-panel {
+      position: relative;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .hero-image-panel img {
+      max-width: 100%;
+      max-height: calc(100vh - 72px - 64px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-image-panel .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #e8e4de 0%, #d5cfc6 100%);
+      min-height: calc(100vh - 72px);
+      gap: 18px;
+    }
+
+    .photo-placeholder svg {
+      opacity: 0.35;
+    }
+
+    .photo-placeholder-text {
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .hero-image-caption {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* ── MARQUEE STRIP ── */
+    .marquee-strip {
+      background: var(--black);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 22s linear infinite;
+    }
+
+    .marquee-inner span {
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--white);
+      padding: 0 40px;
+    }
+
+    .marquee-inner span.dot {
+      color: var(--accent);
+      padding: 0;
+      letter-spacing: 0;
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── EDITORIAL INTRO ── */
+    .editorial-intro {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0;
+      padding: 96px 64px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .editorial-intro-left {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .editorial-intro-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-right: 32px;
+    }
+
+    .section-label {
+      font-size: 9px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      padding-top: 6px;
+    }
+
+    .editorial-intro-body {
+      padding-left: 48px;
+      border-left: 1px solid var(--gray-light);
+    }
+
+    .large-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 52px);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--black);
+      margin-bottom: 36px;
+    }
+
+    .large-quote::before {
+      content: '\201C';
+      font-size: 1.4em;
+      line-height: 0;
+      vertical-align: -0.3em;
+      margin-right: 4px;
+      color: var(--accent);
+    }
+
+    .body-text {
+      font-size: 16px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+      color: #555;
+    }
+
+    /* ── STATS / NUMBERS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .stat-cell {
+      padding: 56px 40px;
+      border-right: 1px solid var(--gray-light);
+      text-align: center;
+    }
+
+    .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      font-size: 8px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    /* ── QUICK FACTS ── */
+    .quick-facts {
+      border-top: 1px solid var(--gray-light);
+      border-bottom: 1px solid var(--gray-light);
+      padding: 28px 64px;
+    }
+
+    .quick-facts-header {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 2.8vw, 46px);
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--black);
+      margin-bottom: 24px;
+    }
+
+    .quick-facts-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+    }
+
+    .quick-facts-item {
+      display: flex;
+      align-items: center;
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      padding: 8px 32px;
+      white-space: nowrap;
+    }
+
+    .quick-facts-item:not(:last-child)::after {
+      content: '';
+      display: inline-block;
+      width: 1px;
+      height: 14px;
+      background: var(--gray-light);
+      margin-left: 32px;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 900px) {
+      .quick-facts { padding: 24px 28px; }
+      .quick-facts-items { flex-direction: column; align-items: flex-start; }
+      .quick-facts-item::after { display: none !important; }
+    }
+
+    /* ── PORTFOLIO GRID ── */
+    .portfolio-section {
+      padding: 96px 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--gray-light);
+      padding-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -0.01em;
+    }
+
+    .section-title em {
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .section-count {
+      font-size: 9px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .video-item {
+      position: relative;
+      background: var(--cream);
+      border: 1px solid var(--gray-light);
+      overflow: hidden;
+    }
+
+    .video-placeholder {
+      width: 100%;
+      aspect-ratio: 9/16;
+      background: linear-gradient(160deg, #e8e4de 0%, #d5cfc6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .video-placeholder:hover {
+      background: linear-gradient(160deg, #ddd8d0 0%, #c8c2b8 100%);
+    }
+
+    .video-play-icon {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--gray-mid);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+    }
+
+    .video-play-icon svg {
+      margin-left: 3px;
+    }
+
+    .video-label {
+      font-size: 8px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .video-item video {
+      width: 100%;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption {
+      padding: 12px 14px;
+      font-size: 8px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      border-top: 1px solid var(--gray-light);
+    }
+
+    @media (max-width: 900px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    /* ── BRAND COLLABORATIONS ── */
+    .brands-section {
+      background: var(--cream);
+      padding: 80px 64px;
+      border-top: 1px solid var(--gray-light);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .brands-heading {
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 48px;
+    }
+
+    .brands-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 48px 64px;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18px, 2.2vw, 28px);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0.45;
+      transition: opacity 0.25s;
+      cursor: default;
+    }
+
+    .brand-name:hover {
+      opacity: 1;
+    }
+
+    /* ── CONTACT / CTA ── */
+    .contact-section {
+      padding: 120px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact-left .overline {
+      font-size: 9px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 24px;
+    }
+
+    .contact-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--black);
+      margin-bottom: 32px;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .contact-body {
+      font-size: 13px;
+      line-height: 1.9;
+      color: #666;
+      max-width: 400px;
+      margin-bottom: 48px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 40px;
+      transition: background 0.25s;
+    }
+
+    .cta-btn:hover {
+      background: #333;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .contact-info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-size: 8px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .info-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 48px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .footer-copy {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-social a {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #555;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-social a:hover {
+      color: var(--white);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .masthead { padding: 16px 24px; }
+      .masthead-right { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-text-panel { padding: 48px 28px; }
+      .hero-image-panel { min-height: 70vw; }
+      .photo-placeholder { min-height: 70vw; }
+
+      .editorial-intro { grid-template-columns: 1fr; padding: 64px 28px; }
+      .editorial-intro-body { padding-left: 0; border-left: none; margin-top: 24px; }
+
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(2) { border-right: none; }
+
+      .portfolio-section { padding: 64px 28px; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .grid-item:first-child { grid-column: span 2; grid-row: span 1; }
+
+      .brands-section { padding: 64px 28px; }
+
+      .contact-section { grid-template-columns: 1fr; padding: 64px 28px; gap: 48px; }
+
+      footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-left">Portfolio &nbsp;·&nbsp; 2026</div>
+    <div class="masthead-center">Saumya Madhan</div>
+    <nav class="masthead-right">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#brands">Brands</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="work">
+    <div class="hero-text-panel">
+      <p class="hero-eyebrow">UGC Creator</p>
+      <h1 class="hero-name">
+        <span id="typed-text-1"></span><br id="typed-br" style="display:none"><span id="typed-text-2"></span><span class="cursor" id="cursor"></span>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-descriptor">
+        Crafting visual narratives that move people, and product.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Beauty</span>
+        <span class="tag">Tech</span>
+        <span class="tag">Fashion</span>
+        <span class="tag">Food</span>
+      </div>
+    </div>
+
+    <div class="hero-image-panel">
+      <img src="saumya.JPG" alt="Saumya Madhan" />
+      <span class="hero-image-caption">Editorial Portfolio — 2026</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>UGC Content</span><span class="dot">·</span>
+      <span>Brand Partnerships</span><span class="dot">·</span>
+      <span>Beauty</span><span class="dot">·</span>
+      <span>Tech</span><span class="dot">·</span>
+      <span>Fashion</span><span class="dot">·</span>
+      <span>Food</span><span class="dot">·</span>
+      <span>Authentic Storytelling</span><span class="dot">·</span>
+      <span>Visual Direction</span><span class="dot">·</span>
+      <span>UGC Content</span><span class="dot">·</span>
+      <span>Brand Partnerships</span><span class="dot">·</span>
+      <span>Beauty</span><span class="dot">·</span>
+      <span>Tech</span><span class="dot">·</span>
+      <span>Fashion</span><span class="dot">·</span>
+      <span>Food</span><span class="dot">·</span>
+      <span>Authentic Storytelling</span><span class="dot">·</span>
+      <span>Visual Direction</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- EDITORIAL INTRO -->
+  <section class="editorial-intro" id="about">
+    <div class="editorial-intro-left">
+      <div class="editorial-intro-image">
+        <img src="saumya_2.jpeg" alt="Saumya Madhan" />
+      </div>
+    </div>
+    <div class="editorial-intro-body">
+      <p class="large-quote">
+        About me
+      </p>
+      <p class="body-text">
+        Hi, I'm Saumya Madhan. I'm a Los Angeles–based UGC creator specializing in fashion, tech, and lifestyle content. I create clean, engaging, and conversion-focused content designed to help brands connect with modern, gen-z audiences.
+      </p>
+      <p class="body-text" style="margin-top: 20px;">
+        I have a Master's degree in Computer Science from the University of Illinois at Urbana-Champaign and currently work as a Machine Learning Engineer in the digital advertising industry. My background allows me to bring a unique perspective to content creation. I understand how audiences interact with digital platforms and can translate that insight into authentic, high-performing product storytelling.
+      </p>
+      <p class="body-text" style="margin-top: 20px;">
+        My goal is to create content that feels natural, aesthetic, and relatable—while showcasing products in a way that builds trust and drives engagement.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- QUICK FACTS -->
+  <div class="quick-facts">
+    <p class="quick-facts-header">TLDR? Here are the quick facts.</p>
+    <div class="quick-facts-items">
+      <span class="quick-facts-item">Based in Los Angeles</span>
+      <span class="quick-facts-item">Master's in Computer Science (UIUC)</span>
+      <span class="quick-facts-item">Machine Learning Engineer in digital advertising</span>
+      <span class="quick-facts-item">Content niches: fashion, tech, lifestyle</span>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO GRID -->
+  <section class="portfolio-section">
+    <div class="section-header">
+      <h2 class="section-title">Selected <em>Work</em></h2>
+      <span class="section-count">Portfolio — 2026</span>
+    </div>
+    <div class="portfolio-grid">
+      <div class="video-item">
+        <video src="claude.MOV" controls loop playsinline></video>
+      </div>
+      <div class="video-item">
+        <video src="headphones.MOV" controls loop playsinline></video>
+      </div>
+      <div class="video-item">
+        <video src="ouai.mov" controls loop playsinline></video>
+      </div>
+      <div class="video-item">
+        <video src="raspberrytea.mov" controls loop playsinline></video>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-left">
+      <p class="overline">Let's Create Together</p>
+      <h2 class="contact-heading">
+        Start a<br /><em>Conversation</em>
+      </h2>
+      <p class="contact-body">
+        Open to brand collaborations, UGC contracts, and creative partnerships.
+        Let's make content that your audience actually remembers.
+      </p>
+      <a class="cta-btn" href="mailto:saumya.madhan.ugc@gmail.com">Get In Touch</a>
+    </div>
+    <div class="contact-right">
+      <div class="contact-info-row">
+        <span class="info-label">Email</span>
+        <span class="info-value">saumya.madhan.ugc@gmail.com</span>
+      </div>
+      <div class="contact-info-row">
+        <span class="info-label">Instagram</span>
+        <span class="info-value">@saumyamadhan</span>
+      </div>
+      <div class="contact-info-row">
+        <span class="info-label">Based In</span>
+        <span class="info-value">Los Angeles, California, U.S.A</span>
+      </div>
+      <div class="contact-info-row">
+        <span class="info-label">Available For</span>
+        <span class="info-value">Worldwide Brands</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Saumya Madhan</div>
+    <div class="footer-copy">&copy; 2026 &mdash; All Rights Reserved</div>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">TikTok</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const line1El = document.getElementById('typed-text-1');
+      const line2El = document.getElementById('typed-text-2');
+      const brEl    = document.getElementById('typed-br');
+      const cursor  = document.getElementById('cursor');
+      const part1   = "Hi, I'm";
+      const part2   = "Saumya.";
+      const speed   = 110;
+      let i = 0;
+
+      function typePart1() {
+        if (i < part1.length) {
+          line1El.textContent += part1[i++];
+          setTimeout(typePart1, speed);
+        } else {
+          brEl.style.display = '';
+          i = 0;
+          setTimeout(typePart2, speed);
+        }
+      }
+
+      function typePart2() {
+        if (i < part2.length) {
+          line2El.textContent += part2[i++];
+          setTimeout(typePart2, speed);
+        } else {
+          setTimeout(() => cursor.classList.add('hidden'), 900);
+        }
+      }
+
+      setTimeout(typePart1, 400);
+    })();
+  </script>
+</body>
+</html>
